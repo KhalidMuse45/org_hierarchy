@@ -1,0 +1,14 @@
+[
+    {"id": 1, "name": "Alex", "role":"CEO","manager_id":null },
+    {"id": 2, "name": "Sarah", "role": "VP of Engineering", "manager_id": 1},
+    {"id": 3, "name": "David", "role": "VP of Product", "manager_id": 1},
+    {"id": 4, "name": "James", "role": "Infrastructure Manager", "manager_id": 2},
+    {"id": 5, "name": "Emily", "role": "AI Manager", "manager_id": 2},
+    {"id": 6, "name": "Michael", "role": "Product Manager", "manager_id": 3},
+    {"id": 7, "name": "Khalid", "role": "Software Engineer", "manager_id": 4},
+    {"id": 8, "name": "Adam", "role": "Software Engineer", "manager_id": 4},
+    {"id": 9, "name": "Daniel", "role": "ML Engineer", "manager_id": 5},
+    {"id": 10, "name": "Sophia", "role": "ML Engineer", "manager_id": 5},
+    {"id": 11, "name": "John", "role": "Product Designer", "manager_id": 6},
+    {"id": 12, "name": "Emma", "role": "Product Analyst", "manager_id": 6}
+]
