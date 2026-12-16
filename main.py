@@ -1,5 +1,5 @@
 import json 
-from collections import defaultdict
+from collections import defaultdict, deque
 
 class organizationalHierarchy:
     def __init__(self, filename):
@@ -37,13 +37,33 @@ class organizationalHierarchy:
             else:
                 self.graph[manager_id].append(employee_id)
 
+    def calculate_levels(self):
+        # BFS -. start from CE at level 0
+        levels = {self.ceo: 0}
+        q = deque([self.ceo])
+
+        while q:
+            curr = q.popleft()
+
+            # each direct report is one level below their manager
+            for employee in self.graph[curr]:
+                if employee not in levels:
+                    levels[employee] = levels[curr] + 1
+                    q.append(employee)
+
+        return levels
+
+
+
 
 if __name__ =="__main__":
     org = organizationalHierarchy("employees.json")
 
-    print("Total employees", len(org.employees))
-    print('CEO:', org.employees[org.ceo]["name"])
-    print("Organizational graph:", dict(org.graph))
+    levels = org.calculate_levels()
+
+    for employee_id, level in levels.items():
+        name = org.employees[employee_id]['name']
+        print(f"{name}: {level} levels from CEO")
 
 
 
