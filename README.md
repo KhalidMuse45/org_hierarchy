@@ -42,4 +42,4 @@ I also implemented five unit tests to verify the correctness of BFS and DFS. All
 
 ### Next Steps
 
-In the next development session, I plan to implement management chains, direct manager lookups, sister team identification, closest common managers, and an interactive command-line interface.
+In the next development session, I plan to implement management chains, direct manager lookups, sister team identification, closest common managers, organizational distance, and an interactive command-line interface.
