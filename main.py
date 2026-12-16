@@ -53,6 +53,23 @@ class organizationalHierarchy:
 
         return levels
 
+    def get_subordinates(self, manager_id):
+        subordinates = []
+        visited = {manager_id}
+
+        #explore each reporting branhc recursively 
+
+        def dfs(employee_id):
+            for employee in self.graph.get(employee_id, []):
+                if employee not in visited:
+                    visited.add(employee)
+                    subordinates.append(employee)
+                    dfs(employee)
+
+        dfs(manager_id)
+        return subordinates
+
+
 
 
 
@@ -64,6 +81,17 @@ if __name__ =="__main__":
     for employee_id, level in levels.items():
         name = org.employees[employee_id]['name']
         print(f"{name}: {level} levels from CEO")
+
+    print("\nEmployees reporting under Sarah:")
+
+    subordinates = org.get_subordinates(2)
+
+    for employee_id in subordinates:
+        print(org.employees[employee_id]["name"])
+
+    print("Total subordinates:", len(subordinates))
+
+    
 
 
 
