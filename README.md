@@ -43,3 +43,29 @@ I also implemented five unit tests to verify the correctness of BFS and DFS. All
 ### Next Steps
 
 In the next development session, I plan to implement management chains, direct manager lookups, sister team identification, closest common managers, organizational distance, and an interactive command-line interface.
+
+
+### Development Session 2 – Organizational Queries and User Interface
+
+During my second development session, I focused on expanding the functionality of the program using the graph structure I implemented previously.
+
+I started by implementing direct manager lookups, direct reports, and management chains. Since I already had dictionaries storing management relationships, I was able to reuse these data structures without traversing the entire graph.
+
+I then implemented sister team identification and closest common manager queries. For the common manager algorithm, I used a set to efficiently identify shared managers between two employees.
+
+I also modified BFS to calculate the shortest organizational distance between two employees. Unlike my original BFS implementation, this version traverses both upward toward managers and downward toward direct reports.
+
+After implementing the queries, I created an interactive command-line interface that allows users to select different operations and enter employee IDs.
+
+I added eight additional unit tests to verify the new functionality. All 13 unit tests passed successfully, including the five tests from my previous development session.
+
+#### Observations
+
+- Reusing existing data structures reduced unnecessary computations.
+- BFS can be adapted to calculate distances between employees by traversing reporting relationships in both directions.
+- Using a set simplifies finding shared managers.
+- Employee IDs make it easier to distinguish employees with identical names.
+
+#### Next Steps
+
+My final development session will focus on input validation, handling invalid organizational structures, additional edge-case testing, completing the user reference documentation, and recording the program demonstration.
