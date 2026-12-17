@@ -25,5 +25,31 @@ class TestOrganizationalHierarchy(unittest.TestCase):
     def test_employee_without_subordinates(self):
         self.assertEqual(self.org.get_subordinates(7),[])
 
+    def test_direct_manager(self):
+        self.assertEqual(self.org.get_manager(7), 4)
+
+    def test_ceo_manager(self):
+        self.assertIsNone(self.org.get_manager(1))
+
+    def test_direct_reports(self):
+        self.assertEqual(self.org.get_direct_reports(2), [4, 5])
+
+    def test_management_chain(self):
+        self.assertEqual(
+            self.org.get_management_chain(7), [7, 4, 2, 1]
+        )
+
+    def test_sister_teams(self):
+        self.assertEqual(self.org.get_sister_teams(7), [5])
+
+    def test_common_manager(self):
+        self.assertEqual(self.org.get_common_manager(7, 9), 2)
+
+    def test_distance(self):
+        self.assertEqual(self.org.get_distance(7, 9), 4)
+
+    def test_distance_same_employee(self):
+        self.assertEqual(self.org.get_distance(7, 7), 0)
+
 if __name__ == "__main__":
     unittest.main()
