@@ -145,58 +145,73 @@ class organizationalHierarchy:
 
 
 
-if __name__ =="__main__":
+def main():
     org = organizationalHierarchy("employees.json")
 
-    levels = org.calculate_levels()
+    while True:
+        print("\n--- Organizational Hierarchy Analyzer ---")
+        print("1. Distance from CEO")
+        print("2. Direct manager")
+        print("3. Management chain")
+        print("4. Direct reports")
+        print("5. All subordinates")
+        print("6. Sister teams")
+        print("7. Closest common manager")
+        print("8. Organizational distance")
+        print("9. Exit")
 
-    for employee_id, level in levels.items():
-        name = org.employees[employee_id]['name']
-        print(f"{name}: {level} levels from CEO")
+        choice = input("\nSelect an option: ")
 
-    print("\nEmployees reporting under Sarah:")
+        if choice == "9":
+            break
 
-    subordinates = org.get_subordinates(2)
+        if choice not in "12345678" or len(choice) != 1:
+            print("Invalid option.")
+            continue
 
-    for employee_id in subordinates:
-        print(org.employees[employee_id]["name"])
+        # Display employees so users can select by ID.
+        for employee_id, employee in org.employees.items():
+            print(f"{employee_id}: {employee['name']}")
 
-    print("Total subordinates:", len(subordinates))
+        employee = int(input("Enter employee ID: "))
 
-    print("\nDirect manager of Khalid:")
+        if choice == "1":
+            print("Levels from CEO:", org.calculate_levels()[employee])
 
-    manager_id = org.get_manager(7)
-    print(org.employees[manager_id]["name"])
+        elif choice == "2":
+            manager = org.get_manager(employee)
+            print(org.employees[manager]["name"] if manager else "No manager")
 
-    print("\nDirect reports of Sarah:")
+        elif choice == "3":
+            chain = org.get_management_chain(employee)
+            print(" -> ".join(org.employees[e]["name"] for e in chain))
 
-    for employee_id in org.get_direct_reports(2):
-        print(org.employees[employee_id]["name"])
+        elif choice in ("4", "5", "6"):
+            if choice == "4":
+                results = org.get_direct_reports(employee)
+            elif choice == "5":
+                results = org.get_subordinates(employee)
+            else:
+                results = org.get_sister_teams(employee)
+
+            for e in results:
+                print(org.employees[e]["name"])
+
+            if not results:
+                print("No results found.")
+
+        elif choice in ("7", "8"):
+            employee2 = int(input("Enter second employee ID: "))
+
+            if choice == "7":
+                manager = org.get_common_manager(employee, employee2)
+                print(org.employees[manager]["name"] if manager else "No common manager")
+            else:
+                print("Distance:", org.get_distance(employee, employee2))
 
 
-    print("\nManagement chain of Khalid:")
-    chain = org.get_management_chain(7)
-    names = [org.employees[employee_id]["name"] for employee_id in chain]
-    print(" -> ".join(names))
-
-
-    print("\nSister teams of Khalid:")
-    for employee_id in org.get_sister_teams(7):
-        employee = org.employees[employee_id]
-        print(f"{employee['name']} - {employee['role']}")
-
-        print("\nClosest common manager of Khalid and Daniel:")
-
-
-    manager = org.get_common_manager(7, 9)
-    if manager is not None:
-        print(org.employees[manager]["name"])
-    else:
-        print("No common manager found")
-
-
-    print("\nDistance between Khalid and Daniel:")
-    print(org.get_distance(7, 9))
+if __name__ == "__main__":
+    main()
 
 
 
