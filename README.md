@@ -69,3 +69,69 @@ I added eight additional unit tests to verify the new functionality. All 13 unit
 #### Next Steps
 
 My final development session will focus on input validation, handling invalid organizational structures, additional edge-case testing, completing the user reference documentation, and recording the program demonstration.
+
+
+
+
+### Development Session 3 - Validation and Testing
+
+For my last session, I added input validation so the program wouldn't
+crash if someone entered an invalid employee ID or a non-numeric value.
+
+I also added hierarchy validation to check for invalid reporting
+relationships and make sure every employee is reachable from the CEO.
+
+I ran into an AttributeError because I misspelled "managers" in my
+validation method. After fixing it, all 13 unit tests passed.
+
+## User Guide
+
+### How to Run
+
+Run the following command from the project directory:
+
+python3 main.py
+
+No external libraries are needed.
+
+### Features
+
+1. Find an employee's distance from the CEO.
+2. Find their direct manager.
+3. View their management chain.
+4. Find their direct reports.
+5. Find all their subordinates.
+6. Identify sister teams.
+7. Find the closest common manager between two employees.
+8. Calculate the distance between two employees.
+9. Exit the program.
+
+Enter the menu option followed by the requested employee ID(s).
+
+### Employee Data
+
+Employee data is stored in employees.json. Each employee has an ID,
+name, role, and manager ID. The CEO has no manager.
+
+The sample dataset contains 12 fictional employees.
+
+### Complexity
+
+- BFS: O(V + E)
+- DFS: O(V + E)
+- Direct manager lookup: O(1) on average
+- Management chain: O(h)
+- Closest common manager: O(h)
+- Sister teams: O(k)
+
+V is the number of employees, E is the number of reporting
+relationships, h is the hierarchy depth, and k is the number
+of direct reports under the senior manager.
+
+### Testing
+
+To run the unit tests:
+
+python3 -m unittest test_main.py -v
+
+All 13 tests passed.
