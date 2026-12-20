@@ -18,9 +18,12 @@ class organizationalHierarchy:
 
 
         #store employees by ID 
-
         for employee in data:
             employee_id = employee["id"]
+
+            if employee_id in self.employees:
+                raise ValueError("Duplicate employee ID")
+
             self.employees[employee_id] = employee
 
         for employee in data:
@@ -36,6 +39,8 @@ class organizationalHierarchy:
 
             else:
                 self.graph[manager_id].append(employee_id)
+
+        self.validate_hierarchy()
 
     def calculate_levels(self):
         # BFS -. start from CE at level 0
@@ -143,7 +148,41 @@ class organizationalHierarchy:
 
         return -1
 
+    def validate_hierarchy(self):
+        roots = []
 
+        for employee, manager in self.managers.items():
+            if manager is None:
+                roots.append(employee)
+
+        if len(roots) != 1:
+            raise ValueError("org must have exactly one CEO")
+
+
+        for manager in self.managers.values():
+            if manager is not None and manager not in self.employees:
+                raise ValueError("Manager DNE")
+
+        #make sure every employee is reachable from the CEO
+        levels = self.calculate_levels()
+
+        if len(levels) != len(self.employees):
+            raise ValueError("Circular or disconnected hierarchy")
+        
+
+
+def get_valid_employee(org, prompt):
+    while True:
+        try:
+            employee_id = int(input(prompt))
+
+            if employee_id in org.employees:
+                return employee_id
+
+            print("Employee ID not found")
+            
+        except ValueError:
+            print("Please enter a valid number")
 
 def main():
     org = organizationalHierarchy("employees.json")
@@ -173,7 +212,7 @@ def main():
         for employee_id, employee in org.employees.items():
             print(f"{employee_id}: {employee['name']}")
 
-        employee = int(input("Enter employee ID: "))
+        employee = get_valid_employee(org, "Enter employee ID: ")
 
         if choice == "1":
             print("Levels from CEO:", org.calculate_levels()[employee])
@@ -201,7 +240,7 @@ def main():
                 print("No results found.")
 
         elif choice in ("7", "8"):
-            employee2 = int(input("Enter second employee ID: "))
+            employee2 = get_valid_employee(org, "Enter second employee ID: ")
 
             if choice == "7":
                 manager = org.get_common_manager(employee, employee2)
