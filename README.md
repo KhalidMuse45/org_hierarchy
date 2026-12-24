@@ -1,121 +1,113 @@
 # Organizational Hierarchy Analyzer
 
-**Author:** Khalid Muse  
-**Course:** CSCI 4041 – Algorithms and Data Structures  
+**Author:** Khalid Muse 
+**Course:** CSCI 4041 - Algorithms and Data Structures 
 **Assignment:** Coding Problem 1
 
-## Project Overview
+Project Overview
 
-The purpose of this project is to build a program that analyzes the organizational structure of a company using graph traversal algorithms. Each employee is represented as a node, and the reporting relationships between employees are represented as directed edges.
+This project requires me to develop a program that will allow me to explore the hierarchical structure of an organization. Employees in the organization are to be treated as vertices and there will be an edge from employee A to employee B if A manages B.
 
-The program uses Breadth-First Search (BFS) and Depth-First Search (DFS) to retrieve information about employees, their managers, and their positions within the company.
+The program should provide functionality to traverse the organization using Breadth-First and Depth-First search algorithms. From these traversals the program should be able to determine information about an employee and their place within the organization.
 
-## Technologies Used
+Technologies Used
 
 - Python 3
 - JSON
 - Git and GitHub
 - Python unittest library
 
-## Development Blog
+Development Blog
 
-### Development Session 1 – Project Setup and Graph Traversal
+# Development Session 1 - Project Setup and Graph Traversal
 
-I started by setting up my GitHub repository and creating the necessary files for the project. I initially ran into an authentication issue because my terminal was connected to my university GitHub account instead of my personal account. I resolved this by switching accounts using the GitHub CLI.
+First I initialized my GitHub repository and created some files for my project. I came across an authentication error as my terminal had authenticated against the GitHub organisation that I am affiliated with (via my university) rather than my personal GitHub account. I used the GitHub CLI to switch to the correct account and continue.
 
-I then created a sample dataset of 12 employees with different roles and management relationships. I chose JSON because it provides a simple way to store employee information without requiring a database.
+I then created a set of data relating to 12 employees in an organization and their various roles and lines of management. I stored this data in a JSON file as this allowed me to store the data in a file without having to set up a database.
 
-For the graph implementation, I decided to use an adjacency list to represent the relationship between managers and their direct reports. I also used dictionaries to store employee information and direct managers for efficient lookups.
+I implemented the graph using an adjacency list of the managers to the employees that they directly manage. I also used dictionaries to keep details about each employee and who their direct manager is.
 
-After constructing the graph, I implemented BFS using a queue to calculate how many levels each employee is away from the CEO. I then implemented recursive DFS to retrieve all employees reporting directly or indirectly to a particular manager.
+Once I had built the graph, I wrote a Breadth-First Search (using a Queue) to determine how many "levels" each employee was from the CEO. I then wrote a Depth-First Search (using recursion) to find all employees that report to a given manager (either directly or otherwise).
 
-One issue I encountered during the DFS implementation was using the add() method on a list instead of append(). This resulted in an AttributeError. After identifying the issue, I corrected the method and successfully retrieved all six employees reporting under Sarah.
+Whilst implementing DFS I used add() on a list instead of append(). An AttributeError was raised as a result. Once this error had been spotted and the appropriate method used, I was able to use the DFS to get the list of all six employees who report to Sarah.
 
-I also implemented five unit tests to verify the correctness of BFS and DFS. All five tests passed successfully. Finally, I added a .gitignore file to prevent automatically generated Python cache files from being committed to the repository.
+To test the BFS and DFS, I wrote five unit tests. These all passed. I also included a.gitignore file to stop any python cached files being added to the repository.
 
-### Observations
+**Observations**
 
-- BFS is useful for determining employee hierarchy levels because it traverses the graph level by level.
-- DFS is useful for retrieving subordinates because it explores entire management branches.
-- Using employee IDs instead of names allows the program to support employees with identical names.
-- Both traversal algorithms have a worst-case time complexity of O(V + E), where V represents employees and E represents reporting relationships.
+- Breadth-First Search is suitable to determine the levels within the organization as it visits the graph level-by-level.
+- DFS is suitable for finding subordinates since it traverses complete chains of command.
+- Using an ID to identify employees allows employees with the same name(s) to be recorded.
+- Both Breadth-First and Depth-First Search have a worst case complexity of O(V + E), where V is the number of employees and E the number of management links.
 
-### Next Steps
+**Next Steps**
 
-In the next development session, I plan to implement management chains, direct manager lookups, sister team identification, closest common managers, organizational distance, and an interactive command-line interface.
+Next time I will add functionality for management chains, finding a direct manager, finding "sister" teams, finding the closest common manager, finding the distance between two employees in the organization, and an interactive command line.
 
+# Development Session 2 - Organizational Queries and User Interface
 
-### Development Session 2 – Organizational Queries and User Interface
+In the second development session I extended the program to exploit the graph structure that I had built in the earlier session.
 
-During my second development session, I focused on expanding the functionality of the program using the graph structure I implemented previously.
+I then implemented functions to retrieve a direct manager, direct reports, and the full management chain. As I had dictionaries that represented the management links, I didn't need to search the graph in order to do this.
 
-I started by implementing direct manager lookups, direct reports, and management chains. Since I already had dictionaries storing management relationships, I was able to reuse these data structures without traversing the entire graph.
+Next I implemented functions to determine the set of employees that are "sisters" (that is, share the same manager) of a given employee, and also to find a "closest common manager" of two employees. The latter used a set to aid the process of identifying common managers.
 
-I then implemented sister team identification and closest common manager queries. For the common manager algorithm, I used a set to efficiently identify shared managers between two employees.
+Finally, I modified the breadth-first-search function that I had written previously to determine a shortest distance (in terms of number of edges) between two employees in the graph, allowing movement both up to a manager and down to a direct report.
 
-I also modified BFS to calculate the shortest organizational distance between two employees. Unlike my original BFS implementation, this version traverses both upward toward managers and downward toward direct reports.
+To facilitate testing and experimentation I implemented a menu-driven interface that permitted selection of the queries that could be applied to employees identified by ID.
 
-After implementing the queries, I created an interactive command-line interface that allows users to select different operations and enter employee IDs.
+I wrote eight new unit-tests for the new functionality (and all 13 unit-tests from both sessions passed).
 
-I added eight additional unit tests to verify the new functionality. All 13 unit tests passed successfully, including the five tests from my previous development session.
+**Observations**
 
-#### Observations
+- Information about employees can be used to avoid performing extra traversals of the graph.
+- The BFS can be modified to determine the distance between two employees by traversing the reporting links in either direction.
+- Using a set makes it simple to identify common managers of two employees.
+- Use of employee IDs allows differentiation between employees with the same name.
 
-- Reusing existing data structures reduced unnecessary computations.
-- BFS can be adapted to calculate distances between employees by traversing reporting relationships in both directions.
-- Using a set simplifies finding shared managers.
-- Employee IDs make it easier to distinguish employees with identical names.
+**Next Steps**
 
-#### Next Steps
+I will use the final session to implement checks on the inputs to the program and also on the validity of the hierarchy, to write some further tests of the program and to document and record a demonstration of the program.
 
-My final development session will focus on input validation, handling invalid organizational structures, additional edge-case testing, completing the user reference documentation, and recording the program demonstration.
+# Development Session 3 - Validation and Testing
 
+I implemented checks to ensure that employee IDs provided to the program are valid and that numeric values are provided.
 
+I implemented checks to ensure that the hierarchy defined by the reporting relationships is also valid and that all employees are part of the hierarchy rooted at the CEO.
 
+(I received an AttributeError while running the unit tests because I had misspelled the name of a member of the Employee object – I have corrected this and the 13 unit tests now pass).
 
-### Development Session 3 - Validation and Testing
+User Reference Guide
 
-For my last session, I added input validation so the program wouldn't
-crash if someone entered an invalid employee ID or a non-numeric value.
+# How to Run
 
-I also added hierarchy validation to check for invalid reporting
-relationships and make sure every employee is reachable from the CEO.
-
-I ran into an AttributeError because I misspelled "managers" in my
-validation method. After fixing it, all 13 unit tests passed.
-
-## User Guide
-
-### How to Run
-
-Run the following command from the project directory:
+To use the program navigate to the directory containing the program and enter the following command:
 
 python3 main.py
 
 No external libraries are needed.
 
-### Features
+# Features
 
-1. Find an employee's distance from the CEO.
+1. Compute the distance from an employee to the CEO.
 2. Find their direct manager.
 3. View their management chain.
 4. Find their direct reports.
 5. Find all their subordinates.
 6. Identify sister teams.
-7. Find the closest common manager between two employees.
+7. Compute the distance between the closest common manager of two employees.
 8. Calculate the distance between two employees.
 9. Exit the program.
 
-Enter the menu option followed by the requested employee ID(s).
+Supply the menu choice and then the ID(s) of the employee(s) required.
 
-### Employee Data
+# Employee Data
 
-Employee data is stored in employees.json. Each employee has an ID,
-name, role, and manager ID. The CEO has no manager.
+A file called employees.json contains the data about each employee – the ID, name and role of each employee and the ID of their manager (the CEO has no manager).
 
 The sample dataset contains 12 fictional employees.
 
-### Complexity
+# Complexity
 
 - BFS: O(V + E)
 - DFS: O(V + E)
@@ -124,14 +116,16 @@ The sample dataset contains 12 fictional employees.
 - Closest common manager: O(h)
 - Sister teams: O(k)
 
-V is the number of employees, E is the number of reporting
-relationships, h is the hierarchy depth, and k is the number
-of direct reports under the senior manager.
+Let V be the number of employees, E the number of reporting relationships, h the depth of the hierarchy and k the number of employees reporting to the CEO.
 
-### Testing
+# Testing
 
 To run the unit tests:
 
 python3 -m unittest test_main.py -v
 
 All 13 tests passed.
+
+# GitHub Repository
+
+https://github.com/KhalidMuse45/org_hierarchy
